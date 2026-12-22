@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthcare Knowledge Navigator | AI Research</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">H</span>
+            <span>Health<span class="logo-highlight">Nav</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#workspace">Workspace</a>
+            <a href="#about">About</a>
+        </div>
+
+        <a href="#workspace" class="nav-button">Get Started</a>
+
+    </nav>
+
+
+    <section class="hero" id="about">
+
+        <div class="glow"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                AI POWERED HEALTHCARE RESEARCH
+            </div>
+
+            <h1>
+                Discover healthcare
+                knowledge with
+                <span>intelligent AI.</span>
+            </h1>
+
+            <p>
+                Transform healthcare documents into meaningful insights.
+                Upload research PDFs, ask questions and explore
+                evidence-backed answers with source references.
+            </p>
+
+            <a href="#workspace" class="hero-button">
+                Explore Workspace →
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>DOCUMENT INTELLIGENCE</span>
+            <span>RETRIEVAL AUGMENTED GENERATION</span>
+            <span>AI RESEARCH ASSISTANT</span>
+        </div>
+
+    </section>
+
+
+    <section class="features" id="features">
+
+        <div class="section-label">WHAT WE OFFER</div>
+
+        <h2>Research, simplified.</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <span>01</span>
+                <h3>Document Intelligence</h3>
+                <p>Upload healthcare PDFs and extract useful information from your documents.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>02</span>
+                <h3>Intelligent Search</h3>
+                <p>Ask questions and retrieve relevant information using semantic search.</p>
+            </div>
+
+            <div class="feature-card">
+                <span>03</span>
+                <h3>Source References</h3>
+                <p>Explore the document and page references supporting retrieved answers.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="workspace" id="workspace">
+
+        <div class="section-label">YOUR AI RESEARCH SPACE</div>
+
+        <h2>Healthcare Knowledge Workspace</h2>
+
+        <p class="workspace-description">
+            Upload your documents and start exploring their knowledge.
+        </p>
+
+
+        <div class="workspace-grid">
+
+            <div class="workspace-card">
+
+                <div class="card-label">DOCUMENT UPLOAD</div>
+
+                <h3>Upload your PDF</h3>
+
+                <p>Select a healthcare or research document.</p>
+
+                <div class="upload-area" id="uploadArea">
+
+    <div class="upload-icon">↑</div>
+
+    <h4>Drop your PDF document here</h4>
+
+    <p>or click below to browse your files</p>
+
+    <label for="pdfFile" class="browse-button">
+        Browse Documents
+    </label>
+
+    <input type="file" id="pdfFile" accept=".pdf">
+
+    <div id="fileName">No document selected</div>
+
+</div>
+
+                <button id="uploadButton">
+                    Upload Document →
+                </button>
+
+                <p id="uploadStatus" class="status-message"></p>
+
+            </div>
+
+
+            <div class="workspace-card">
+
+                <div class="card-label">AI ASSISTANT</div>
+
+                <h3>Ask your question</h3>
+
+                <p>Explore information from your uploaded documents.</p>
+
+                <textarea
+                    id="questionInput"
+                    placeholder="Ask something about your healthcare documents..."
+                ></textarea>
+
+                <button id="askButton">
+                    Generate Answer →
+                </button>
+
+            </div>
+
+        </div>
+
+
+<div class="result-card documents-section">
+
+    <div class="card-label">DOCUMENT LIBRARY</div>
+
+    <h3>My Documents</h3>
+
+    <p class="source-description">
+        View and manage your uploaded healthcare documents.
+    </p>
+
+    <button id="refreshDocumentsButton">
+        Refresh Documents
+    </button>
+
+    <div id="documentsList">
+        Loading documents...
+    </div>
+
+</div>
+
+      
+<div class="result-card ai-result">
+
+    <div class="answer-heading">
+        <div class="ai-icon">✦</div>
+
+        <div>
+            <div class="card-label">AI RESPONSE</div>
+            <h3>Generated Answer</h3>
+        </div>
+    </div>
+
+    <div id="answer">
+        Your AI-generated answer will appear here.
+    </div>
+
+</div>
+
+
+        
+<div class="result-card source-result">
+
+    <div class="card-label">DOCUMENT EVIDENCE</div>
+
+    <h3>Research References</h3>
+
+    <p class="source-description">
+        Documents and page numbers supporting the retrieved information.
+    </p>
+
+    <div id="sources">
+        Your document references will appear here.
+    </div>
+
+</div>
+
+
+    </section>
+
+
+    <footer>
+
+        <div class="logo">
+            <span class="logo-icon">H</span>
+            Health<span class="logo-highlight">Nav</span>
+        </div>
+
+        <p>
+            Healthcare Knowledge Navigator · AI-powered research support
+        </p>
+
+        <p class="disclaimer">
+            Research support only. Not intended for medical diagnosis or treatment decisions.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

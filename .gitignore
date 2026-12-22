@@ -1,3 +1,4 @@
+
 # Python virtual environment
 venv/
 .venv/
@@ -15,3 +16,15 @@ __pycache__/
 
 # Temporary files
 *.log
+
+# Vector database
+chroma_db/
+
+# Uploaded documents
+documents/
+
+# SQLite database
+*.db
+
+# Backup files
+*_backup.py
