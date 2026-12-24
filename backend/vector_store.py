@@ -5,11 +5,12 @@ from rank_bm25 import BM25Okapi
 # Create persistent ChromaDB database
 client = chromadb.PersistentClient(path="chroma_db")
 
+
+
+
 collection = client.get_or_create_collection(
     name="healthcare_documents_with_sources"
 )
-
-
 def store_embeddings(chunks, embeddings, metadatas):
 
     document_id = str(uuid.uuid4())

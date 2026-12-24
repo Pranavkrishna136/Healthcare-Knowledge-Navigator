@@ -14,9 +14,16 @@ def ask_question(question, document_id=None):
         n_results=10,
         document_id=document_id
     )
+    print("\n========== SEMANTIC SEARCH ==========")
+    print("Distances:", semantic_results.get("distances"))
 
     semantic_documents = semantic_results.get("documents", [[]])[0]
     semantic_metadatas = semantic_results.get("metadatas", [[]])[0]
+    semantic_distances = semantic_results.get("distances", [[]])[0]
+        # Check whether semantic search found a reasonably close result
+    best_semantic_distance = min(semantic_distances) if semantic_distances else None
+
+    print("Best semantic distance:", best_semantic_distance)
 
     # STEP 2: Keyword search
     keyword_results = keyword_search(
@@ -24,8 +31,35 @@ def ask_question(question, document_id=None):
         n_results=10,
         document_id=document_id
     )
+        # Check the strongest keyword match
+    best_keyword_score = max(
+        (result["score"] for result in keyword_results),
+        default=0
+    )
 
-    # STEP 3: Combine search results using RRF
+    print("Best BM25 score:", best_keyword_score)
+        # STEP: Check retrieval relevance
+    if (
+        best_semantic_distance is None
+        or best_semantic_distance >= 0.8
+        or best_keyword_score < 20
+    ):
+        return {
+            "answer": (
+                "The uploaded documents do not contain enough "
+                "relevant information to answer this question."
+            ),
+            "sources": []
+        }
+    print("\n========== KEYWORD SEARCH ==========")
+
+    for index, result in enumerate(keyword_results, start=1):
+        print(f"\nResult {index}")
+        print("BM25 Score:", result["score"])
+        print("Page:", result["metadata"].get("page"))
+        print("Content:", result["text"][:300])
+
+    # STEP 3: Combine results using RRF
     combined_results = {}
 
     def add_result(doc, metadata, rank):
@@ -90,17 +124,16 @@ def ask_question(question, document_id=None):
 
     context = "\n\n".join(context_parts)
 
-    # STEP 6: Display retrieved results
+    # STEP 6: Display retrieval results and scores
     print("\n========== HYBRID RETRIEVAL RESULTS ==========")
 
-    for index, (doc, metadata) in enumerate(
-        zip(documents, metadatas),
-        start=1
-    ):
+    for index, item in enumerate(ranked_results, start=1):
+
         print(f"\nCHUNK {index}")
-        print("Filename:", metadata.get("source", "Unknown"))
-        print("Page:", metadata.get("page", "Unknown"))
-        print("Content:", doc[:1000])
+        print("Filename:", item["metadata"].get("source", "Unknown"))
+        print("Page:", item["metadata"].get("page", "Unknown"))
+        print("RRF Score:", item["score"])
+        print("Content:", item["text"][:500])
 
     print("\n==============================================\n")
 
